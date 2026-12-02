@@ -6,7 +6,9 @@
     "ghcr.io/devcontainers/features/git:1": {},
     "ghcr.io/devcontainers/features/github-cli:1": {}
   },
-  "forwardPorts": [8787],
+  "forwardPorts": [
+    8787
+  ],
   "customizations": {
     "vscode": {
       "extensions": [
@@ -15,7 +17,7 @@
       ],
       "settings": {
         "r.lsp.debug": false,
-        "r.plot.useHttpgd": true,
+        "r.plot.backend": "auto",
         "docker.showStartPage": false,
         "terminal.integrated.defaultProfile.linux": "zsh"
       }
