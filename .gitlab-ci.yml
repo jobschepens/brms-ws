@@ -35,8 +35,8 @@ build-container:
     - if: '$CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH'
       changes:
         - Dockerfile
+        - .dockerignore
         - install.R
-        - docker-compose.yml
         - docker/**/*
         - .gitlab-ci.yml
     - if: '$CI_PIPELINE_SOURCE == "web"'  # Allow manual trigger from GitLab UI

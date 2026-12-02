@@ -5,7 +5,7 @@
 ```bash
 # On your local machine
 cd /c/GitHub/brms-ws
-bash deploy_to_ramses.sh
+bash ramses/deploy_to_ramses.sh
 
 # On RAMSES (after SSH)
 cd ~/projects/brms-workshop/ramses
@@ -47,13 +47,13 @@ cat brms_test_*.out             # Check results
 **How it works:**
 1. Deploy scripts to RAMSES from your local machine
 2. SSH to RAMSES
-3. Use Apptainer to pull Docker container directly from Docker Hub
+3. Use Apptainer to pull the container directly from GitHub Container Registry (GHCR)
 4. Run BRMS analyses
 
 **Quick Start:**
 ```bash
 # 1. Deploy to RAMSES (from local machine)
-bash deploy_to_ramses.sh
+bash ramses/deploy_to_ramses.sh
 
 # 2. SSH to RAMSES
 ssh jschepen@ramses1.itcc.uni-koeln.de
@@ -291,7 +291,7 @@ squeue --start -j JOBID     # Check estimated start time
 ```
 ~/projects/brms-workshop/
 ├── ramses/
-│   ├── pull_container_ramses.sh  # Pull container from Docker Hub
+│   ├── pull_container_ramses.sh  # Pull container from GHCR
 │   ├── test_apptainer.sh         # Test container
 │   ├── run_model.sh              # Your job scripts
 │   └── *.R                       # Your R scripts

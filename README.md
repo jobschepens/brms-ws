@@ -79,6 +79,7 @@ docker run -d -p 127.0.0.1:8787:8787 \
 </details>
 
 - For detailed container options, see [README-docker.md](./README-docker.md).
+- For running the container with Apptainer and SLURM on the University of Cologne RAMSES HPC cluster, see [ramses/README-ramses.md](./ramses/README-ramses.md).
 - If you hit anonymous download limits on GitHub Container Registry, see [README-ghcr.md](./README-ghcr.md).
 - An older mirror also exists on [Docker Hub](https://hub.docker.com/r/jobschepens/brms-workshop); prefer `ghcr.io/jobschepens/brms-workshop:working` for the current R 4.6.1 build.
 

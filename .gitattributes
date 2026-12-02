@@ -1,0 +1,9 @@
+# Normalize line endings across Windows, macOS, and Linux containers
+* text=auto
+
+# Keep LF line endings for scripts and container dotfiles
+*.sh text eol=lf
+docker/dotfiles/* text eol=lf
+Dockerfile text eol=lf
+binder/Dockerfile text eol=lf
+.Rprofile text eol=lf

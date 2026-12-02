@@ -1,8 +1,7 @@
 # BRMS Workshop Docker Image
 
 [![GitHub Actions Build](https://github.com/jobschepens/brms-ws/actions/workflows/docker-build.yml/badge.svg)](https://github.com/jobschepens/brms-ws/actions/workflows/docker-build.yml)
-[![Docker Hub Size](https://img.shields.io/docker/image-size/jobschepens/brms-workshop/working)](https://hub.docker.com/r/jobschepens/brms-workshop)
-[![Docker Hub Pulls](https://img.shields.io/docker/pulls/jobschepens/brms-workshop)](https://hub.docker.com/r/jobschepens/brms-workshop)
+[![GHCR Image](https://img.shields.io/badge/GHCR-brms--workshop%3Aworking-005176)](https://github.com/jobschepens/brms-ws/pkgs/container/brms-workshop)
 
 This Docker image provides a complete, self-contained RStudio Server environment for the **BRMS (Bayesian Regression Models using Stan)** workshop. It includes R, RStudio, the `brms` package, `CmdStan`, and all necessary dependencies and system libraries.
 

@@ -41,8 +41,7 @@ This notebook covers the basics of using BRMS to fit Bayesian regression models.
 - **If prompted to install packages**: Your environment may need CmdStan. Reply **"y"** to install.
 - **First model runtime**: ~30-60 seconds (compilation happens once)
 - **Subsequent models**: <5 seconds (very fast!)
-- **In container**: Everything pre-installed, should run without prompts
-- **In Binder**: May prompt for first-time CmdStan setup (normal)
+- **In container / Binder**: Everything (including CmdStan) is pre-installed in the GHCR image and should run without prompts
 
 ---
 

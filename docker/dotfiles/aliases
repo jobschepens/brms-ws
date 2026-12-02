@@ -1,3 +1,4 @@
 # Basic aliases from personal dotfiles that are safe in this container
 alias myip="curl https://ipinfo.io/json"
-alias serve='ruby -run -e httpd . -p 8000'
+alias serve="python3 -m http.server 8000"
+

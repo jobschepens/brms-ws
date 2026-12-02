@@ -1,6 +1,6 @@
 ## Using the GitHub Container Registry Image
 
-This requires you to authenticate to prevent download rate limits. GitHub applies rate limits to anonymous downloads to ensure service stability. Logging in with a Personal Access Token (PAT) tells GitHub who you are, giving you a much higher download limit and ensuring a more reliable connection.
+The public workshop image on GitHub Container Registry (`ghcr.io/jobschepens/brms-workshop:working`) can usually be pulled without logging in. If you encounter anonymous rate limits or network restrictions, authenticating with a GitHub Personal Access Token (PAT) raises your pull limit.
 
 ### 1. Create a Personal Access Token (PAT)
 
@@ -40,8 +40,9 @@ docker pull ghcr.io/jobschepens/brms-workshop:working
 
 # Run the container
 docker run -d \
-  -p 8787:8787 \
+  -p 127.0.0.1:8787:8787 \
   -e PASSWORD=workshop \
+  --shm-size=2g \
   -v "$(pwd)/materials:/home/rstudio/workshop/materials" \
   -v "$(pwd)/results:/home/rstudio/workshop/results" \
   ghcr.io/jobschepens/brms-workshop:working
