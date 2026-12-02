@@ -9,7 +9,7 @@ jobs:
   mirror:
     name: Mirror repository to gitlab.git.nrw
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 60
     env:
       FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     steps:
@@ -37,7 +37,7 @@ jobs:
           echo "Checking GitLab repository connectivity (30-second limit)."
           timeout --signal=TERM --kill-after=5s 30s git ls-remote "$remote" > /dev/null
           echo "Mirroring to https://${GITLAB_HOST}/${GITLAB_USER}/${GITLAB_PROJECT}.git"
-          timeout --signal=TERM --kill-after=10s 900s \
+          timeout --signal=TERM --kill-after=10s 3000s \
             git -c lfs.allowincompletepush=true push --progress --prune \
             "$remote" \
             "+refs/heads/*:refs/heads/*" \
