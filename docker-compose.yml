@@ -38,7 +38,8 @@ services:
       # Persist analysis results outside container
       - ./results:/home/rstudio/workshop/results
 
-      # For personal/local bind mounts, add a gitignored docker-compose.override.yml
+      # Sibling project mounts live in docker-compose.projects.yml:
+      #   docker compose -f docker-compose.yml -f docker-compose.projects.yml up -d
       # Optional: Mount additional data or scripts
       # - ./data:/home/rstudio/workshop/data:ro  # :ro = read-only
 

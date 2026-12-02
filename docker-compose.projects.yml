@@ -1,0 +1,15 @@
+# Optional Compose overlay for sibling project workspaces across machines.
+#
+# Usage:
+#   docker compose -f docker-compose.yml -f docker-compose.projects.yml up -d
+#
+# Or set once in your shell profile so plain `docker compose up -d` merges it:
+#   export COMPOSE_FILE=docker-compose.yml:docker-compose.projects.yml
+
+services:
+  brms-workshop:
+    volumes:
+      - ../vicom-4lang:/home/rstudio/workshop/vicom-4lang
+      - ../temp/katja:/home/rstudio/workshop/temp/katja
+      - ../samplesize:/home/rstudio/workshop/samplesize
+      - ../cont:/home/rstudio/cont

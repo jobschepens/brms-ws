@@ -29,8 +29,8 @@ on:
       # Only trigger rebuild when these files change
       # This saves CI minutes and avoids unnecessary builds
       - 'Dockerfile'                          # Image definition
+      - '.dockerignore'                       # Build context rules
       - 'install.R'                           # R package dependencies
-      - 'docker-compose.yml'                  # Compose configuration
       - 'docker/**'                           # Container dotfiles and configs
       - '.github/workflows/docker-build.yml'  # This workflow file
       - '.github/scripts/verify-packages.R'   # Package verification script
