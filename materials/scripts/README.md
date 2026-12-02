@@ -95,7 +95,7 @@ Ensure Markov chains have converged and mixed thoroughly before drawing inferenc
 - **Kruschke, J. K. (2015).** *Doing Bayesian Data Analysis: A Tutorial with R, JAGS, and Stan* (2nd ed.). Academic Press.
 - **Nicenboim, B., Schad, D., & Vasishth, S. (2023).** *An Introduction to Bayesian Data Analysis for Cognitive Science*. [Free online](https://vasishth.github.io/bayescogsci/book/)
 - **McElreath, R. (2020).** *Statistical Rethinking: A Bayesian Course with Examples in R and Stan* (2nd ed.). CRC Press.
-- **Kurz, A. S. (2023).** *Statistical Rethinking with brms, ggplot2, and the tidyverse*. [Free online](https://bookdown.org/content/3890/)
+- **Kurz, A. S. (2023).** *Statistical Rethinking with brms, ggplot2, and the tidyverse* (2nd ed.). [Free online](https://bookdown.org/content/4857/)
 
 ### Applied Linguistics & Phonetics
 - **Vasishth, S., Nicenboim, B., Beckman, M. E., Li, F., & Kong, E. J. (2018).** Bayesian data analysis in the phonetic sciences: A tutorial introduction. *Journal of Phonetics*, 71, 147–161.

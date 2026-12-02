@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+title: "BRMS Workshop: Bayesian Mixed-Effects Modeling and Model Criticism for Linguists"
+message: "If you use these workshop materials or container setup, please cite this repository."
+type: software
+authors:
+  - family-names: Schepens
+    given-names: Job
+    affiliation: "CRC 1252 Prominence in Language, University of Cologne"
+repository-code: "https://github.com/jobschepens/brms-ws"
+url: "https://jobschepens.github.io/brms-ws/"
+license: MIT
+keywords:
+  - Bayesian statistics
+  - brms
+  - Stan
+  - lme4
+  - mixed-effects models
+  - linguistics
+  - R
+  - Docker

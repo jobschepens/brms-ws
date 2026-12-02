@@ -36,7 +36,6 @@ _site/
 # Backup and stray files
 *.backup
 *.qmd.backup
-%
 
 # R package development
 *.tar.gz
@@ -62,7 +61,6 @@ Thumbs.db
 
 # LaTeX
 *.aux
-*.out
 *.toc
 *.bbl
 *.blg
@@ -76,9 +74,11 @@ __pycache__/
 *$py.class
 .ipynb_checkpoints/
 
-# Stan
+# Stan & generated CSVs (keep datasets/models inside materials/)
 *.stan
 *.csv
+!materials/**/*.stan
+!materials/**/*.csv
 
 # Keep the fitted models (they're valuable!)
 # But ignore any temporary model files

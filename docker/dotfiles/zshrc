@@ -8,7 +8,7 @@ if [[ -f "${ZSH}/oh-my-zsh.sh" ]]; then
   source "${ZSH}/oh-my-zsh.sh"
 fi
 
-export PATH="./bin:./node_modules/.bin:${PATH}:/usr/local/sbin"
+export PATH="${PATH}:/usr/local/sbin"
 
 # Load local aliases when present
 [[ -f "$HOME/.aliases" ]] && source "$HOME/.aliases"

@@ -12,7 +12,7 @@ The environment is built on top of the official `rocker/verse` image, which prov
 
 ### What's Included
 
-*   **R & RStudio:** A recent version of R (`4.5.2`) and RStudio Server.
+*   **R & RStudio:** A recent version of R (`4.6.1`) and RStudio Server.
 *   **Bayesian Stack:**
     *   `brms`: The main package for Bayesian regression modeling.
     *   `cmdstanr`: The modern R interface to Stan.
@@ -52,12 +52,12 @@ You can also run the image manually. Be sure to include the volume mounts and in
 ```bash
 docker run -d \
   --name brms-workshop \
-  -p 8787:8787 \
+  -p 127.0.0.1:8787:8787 \
   -e PASSWORD=workshop \
   -v ./materials:/home/rstudio/workshop/materials \
   -v ./results:/home/rstudio/workshop/results \
   --shm-size=2g \
-  jobschepens/brms-workshop:working
+  ghcr.io/jobschepens/brms-workshop:working
 ```
 
 ---

@@ -131,17 +131,24 @@ if (requireNamespace("cmdstanr", quietly = TRUE)) {
     # Try to get existing CmdStan path (if already configured)
     cmdstan_path <- tryCatch(cmdstanr::cmdstan_path(), error = function(e) NULL)
 
-    # If no path is set, search for CmdStan installation in ~/.cmdstan
+    # If no path is set, check CMDSTAN (/opt/cmdstan for Apptainer/HPC) then ~/.cmdstan
     if (is.null(cmdstan_path)) {
-      cmdstan_base <- file.path(Sys.getenv("HOME"), ".cmdstan")
-      if (dir.exists(cmdstan_base)) {
-        possible_paths <- list.dirs(cmdstan_base, recursive = FALSE, full.names = TRUE)
-        cmdstan_dirs <- grep("cmdstan-", possible_paths, value = TRUE)
-        if (length(cmdstan_dirs) > 0) {
-          # Use the most recent version (sorted descending)
-          cmdstan_path <- sort(cmdstan_dirs, decreasing = TRUE)[1]
-          cmdstanr::set_cmdstan_path(cmdstan_path)
-          cat("✓ CmdStan path set to:", cmdstan_path, "\n")
+      env_cmdstan <- Sys.getenv("CMDSTAN", "/opt/cmdstan")
+      if (nzchar(env_cmdstan) && dir.exists(env_cmdstan)) {
+        cmdstan_path <- env_cmdstan
+        cmdstanr::set_cmdstan_path(cmdstan_path)
+        cat("✓ CmdStan path set to:", cmdstan_path, "\n")
+      } else {
+        cmdstan_base <- file.path(Sys.getenv("HOME"), ".cmdstan")
+        if (dir.exists(cmdstan_base)) {
+          possible_paths <- list.dirs(cmdstan_base, recursive = FALSE, full.names = TRUE)
+          cmdstan_dirs <- grep("cmdstan-", possible_paths, value = TRUE)
+          if (length(cmdstan_dirs) > 0) {
+            # Use the most recent version (sorted descending)
+            cmdstan_path <- sort(cmdstan_dirs, decreasing = TRUE)[1]
+            cmdstanr::set_cmdstan_path(cmdstan_path)
+            cat("✓ CmdStan path set to:", cmdstan_path, "\n")
+          }
         }
       }
     } else {

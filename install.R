@@ -2,17 +2,25 @@
 # This script runs during Docker image build
 # Do not modify lightly - changes will trigger full rebuild
 
-# Set CRAN mirror with fallback strategy
-# Try multiple mirrors in order of preference (speed + reliability)
+# Set CRAN mirror with a dated Posit Package Manager Ubuntu Noble binary snapshot
+# for reproducible builds, with cloud.r-project.org as source fallback.
+posit_snapshot <- "2026-11-30"
 mirrors <- list(
-  "cloud" = "https://cloud.r-project.org",  # Very stable, good CDN
-  "posit" = "https://p3m.dev/cran/__linux__/noble/latest"  # Binary packages
+  "posit" = sprintf("https://p3m.dev/cran/__linux__/noble/%s", posit_snapshot),
+  "cloud" = "https://cloud.r-project.org"
 )
 
-# Start with cloud.r-project (has good CDN coverage and stable)
-selected_mirror <- mirrors$cloud
-options(repos = c(CRAN = selected_mirror))
-cat("Using mirror:", selected_mirror, "\n")
+# Ensure Posit Package Manager serves Linux binaries matching this R build
+options(
+  HTTPUserAgent = sprintf(
+    "R/%s R (%s)",
+    getRversion(),
+    paste(getRversion(), R.version["platform"], R.version["arch"], R.version["os"])
+  )
+)
+
+options(repos = c(CRAN = mirrors$posit, CRAN_FALLBACK = mirrors$cloud))
+cat("Using mirrors:", paste(getOption("repos"), collapse = ", "), "\n")
 
 # Show warnings during image builds so failed or incompatible package installs are visible.
 options(warn = 1)
@@ -42,7 +50,8 @@ cat("This may take 2-5 minutes (installing dependencies)...\n")
 tryCatch({
   install.packages("cmdstanr",
                    repos = c("https://stan-dev.r-universe.dev",
-                            "https://cloud.r-project.org"),
+                             mirrors$posit,
+                             mirrors$cloud),
                    quiet = TRUE,
                    dependencies = NA)
   cat("✓ cmdstanr installed successfully\n")
@@ -51,7 +60,8 @@ tryCatch({
   cat("Attempting retry with verbose output...\n")
   install.packages("cmdstanr",
                    repos = c("https://stan-dev.r-universe.dev",
-                            "https://cloud.r-project.org"),
+                             mirrors$posit,
+                             mirrors$cloud),
                    quiet = FALSE,
                    dependencies = NA)
 })

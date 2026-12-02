@@ -1,9 +1,6 @@
 {
   "name": "BRMS Workshop",
-  "build": {
-    "dockerfile": "../Dockerfile",
-    "context": ".."
-  },
+  "image": "ghcr.io/jobschepens/brms-workshop:working",
   "remoteUser": "rstudio",
   "features": {
     "ghcr.io/devcontainers/features/git:1": {},
@@ -20,7 +17,7 @@
         "r.lsp.debug": false,
         "r.plot.useHttpgd": true,
         "docker.showStartPage": false,
-        "terminal.integrated.defaultProfile.linux": "bash"
+        "terminal.integrated.defaultProfile.linux": "zsh"
       }
     }
   },

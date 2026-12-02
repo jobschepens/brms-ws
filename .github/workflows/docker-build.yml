@@ -1,32 +1,24 @@
 # GitHub Actions Workflow: Build and Publish BRMS Workshop Docker Image
 #
-# This workflow automatically builds and pushes the Docker image to both
-# GitHub Container Registry (GHCR) and Docker Hub when relevant files change.
+# Automatically builds, verifies, and pushes the Docker image to GitHub
+# Container Registry (GHCR) when Docker or R dependency files change.
 #
-# Registries:
-#   - GHCR: Always pushed (uses GITHUB_TOKEN, no setup needed)
-#   - Docker Hub: Optional (requires DOCKERHUB_USERNAME and DOCKERHUB_TOKEN secrets)
+# Registry:
+#   - GHCR: ghcr.io/<owner>/brms-workshop (uses built-in GITHUB_TOKEN)
 #
 # Triggers:
-#   - Push to main branch (when Docker-related files change)
+#   - Push to main branch (when Docker/dependency files change)
 #   - Manual workflow dispatch
 #
-# Required Secrets: None (GHCR works with GITHUB_TOKEN)
-# Optional Secrets:
-#   - DOCKERHUB_USERNAME: Docker Hub username
-#   - DOCKERHUB_TOKEN: Docker Hub access token (not password!)
-#     Create at: https://hub.docker.com/settings/security
-#
 # Image Tags Generated:
-#   - :working (latest working version)
+#   - :working (latest verified image)
 #   - :main (branch name)
 #   - :main-abc1234 (branch + short commit SHA)
 #
 # Features:
-#   - Graceful Docker Hub auth failure (workflow continues with GHCR only)
 #   - Build caching via GitHub Actions cache
-#   - SBOM (Software Bill of Materials) generation
-#   - Provenance attestation for supply chain security
+#   - Automated R package + CmdStan verification after push
+#   - SBOM (Software Bill of Materials) and provenance attestation
 
 name: Build and Push BRMS Workshop Docker Image
 
@@ -54,6 +46,8 @@ jobs:
   build-and-push:
     name: Build and Push Docker Image
     runs-on: ubuntu-latest
+    env:
+      FORCE_JAVASCRIPT_ACTIONS_TO_NODE24: true
     
     # Required permissions for GHCR push and attestation
     permissions:
@@ -67,7 +61,7 @@ jobs:
       # STEP 1: Checkout repository code
       # --------------------------------------------------------------------
       - name: Checkout code
-        uses: actions/checkout@v4
+        uses: actions/checkout@v6
 
       # --------------------------------------------------------------------
       # STEP 2: Set up Docker Buildx for advanced build features
@@ -162,16 +156,6 @@ jobs:
           echo "- \`ghcr.io/${{ github.repository_owner }}/brms-workshop:working\`" >> $GITHUB_STEP_SUMMARY
           echo "- \`ghcr.io/${{ github.repository_owner }}/brms-workshop:${{ github.ref_name }}\`" >> $GITHUB_STEP_SUMMARY
           echo "- \`ghcr.io/${{ github.repository_owner }}/brms-workshop:${{ github.ref_name }}-$(echo ${{ github.sha }} | cut -c1-7)\`" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          
-          echo "### Docker Hub" >> $GITHUB_STEP_SUMMARY
-          echo "⚠️ **Optional** - Configure to enable Docker Hub publishing" >> $GITHUB_STEP_SUMMARY
-          echo "" >> $GITHUB_STEP_SUMMARY
-          echo "To push to Docker Hub in addition to GHCR:" >> $GITHUB_STEP_SUMMARY
-          echo "1. Go to **Settings → Secrets and variables → Actions**" >> $GITHUB_STEP_SUMMARY
-          echo "2. Add \`DOCKERHUB_USERNAME\` (your Docker Hub username)" >> $GITHUB_STEP_SUMMARY
-          echo "3. Add \`DOCKERHUB_TOKEN\` (create at https://hub.docker.com/settings/security)" >> $GITHUB_STEP_SUMMARY
-          
           echo "" >> $GITHUB_STEP_SUMMARY
           echo "## 🚀 Usage" >> $GITHUB_STEP_SUMMARY
           echo "" >> $GITHUB_STEP_SUMMARY

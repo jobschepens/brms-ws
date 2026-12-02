@@ -6,6 +6,7 @@
 # Documentation
 *.md
 !README.md
+!materials/**/*.md
 LICENSE
 
 # Development

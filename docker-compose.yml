@@ -37,12 +37,8 @@ services:
 
       # Persist analysis results outside container
       - ./results:/home/rstudio/workshop/results
-      # Mount collaborator package workspace
-      - ../vicom-4lang:/home/rstudio/workshop/vicom-4lang
-      - ../temp/katja:/home/rstudio/workshop/temp/katja
-      - ../samplesize:/home/rstudio/workshop/samplesize
-      - ../cont:/home/rstudio/cont
 
+      # For personal/local bind mounts, add a gitignored docker-compose.override.yml
       # Optional: Mount additional data or scripts
       # - ./data:/home/rstudio/workshop/data:ro  # :ro = read-only
 
